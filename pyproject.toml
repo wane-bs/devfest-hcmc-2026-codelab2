@@ -1,0 +1,19 @@
+[project]
+name = "dak-anomaly-investigator"
+version = "0.1.0"
+description = "DevFest HCMC 2026 - Codelab 2: Investigate Data Anomalies with Data Agent Kit & Antigravity IDE"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "google-cloud-bigquery>=3.25.0",
+    "google-cloud-storage>=2.18.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pytest>=8.3.0",
+    "python-dotenv>=1.0.0",
+    "scipy>=1.14.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

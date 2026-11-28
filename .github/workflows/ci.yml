@@ -1,0 +1,37 @@
+name: CI & Submission Grade Gate
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv and Dependencies
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          uv sync --frozen
+
+      - name: Security & Zero-Secret Gate
+        run: |
+          echo "Scanning for accidental committed secrets..."
+          test ! -f .env || (echo "Error: .env file committed!" && exit 1)
+          test ! -f credentials.json || (echo "Error: credentials.json committed!" && exit 1)
+
+      - name: Run Test Suite
+        run: |
+          source .venv/bin/activate
+          pytest tests/ -v
