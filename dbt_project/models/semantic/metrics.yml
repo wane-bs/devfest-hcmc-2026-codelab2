@@ -66,3 +66,26 @@ metrics:
     type_params:
       numerator: b2b_order_amount
       denominator: b2b_order_count
+
+  - name: promo_order_count
+    description: "Total count of orders applying a promotional voucher"
+    type: simple
+    label: "Promo Orders Count"
+    type_params:
+      measure: promo_order_count
+
+  - name: promo_rate
+    description: "Share of total orders using a promotional voucher"
+    type: ratio
+    label: "Promo Rate"
+    type_params:
+      numerator: promo_order_count
+      denominator: order_count
+
+  - name: b2b_order_share
+    description: "Share of total orders originating from B2B wholesale accounts"
+    type: ratio
+    label: "B2B Order Share"
+    type_params:
+      numerator: b2b_order_count
+      denominator: order_count

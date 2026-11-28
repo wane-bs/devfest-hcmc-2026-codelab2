@@ -1,0 +1,5 @@
+=== Dry-Run: sql/01_metrics_check.sql ===
+Query successfully validated. Total bytes processed: 29,377,904 bytes (28.02 MiB).
+
+=== Dry-Run: sql/04_forecast.sql (ML.FORECAST) ===
+Query successfully validated. Total bytes processed: 47,462 bytes (46.35 KiB).

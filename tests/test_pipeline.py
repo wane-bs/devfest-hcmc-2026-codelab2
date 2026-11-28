@@ -21,3 +21,32 @@ def test_agent_runner_config():
     assert summary["project_id"] == "devfest-hcmc-2026-gdgoc"
     assert summary["region"] == "asia-southeast1"
     assert "BigQuery" in summary["services"]
+
+
+def test_submission_artifacts_integrity():
+    root = Path(__file__).resolve().parent.parent
+    required = [
+        "docs/metrics_spec.md",
+        "sql/01_metrics_check.sql",
+        "sql/04_forecast.sql",
+        "dbt_project/dbt_project.yml",
+        "dbt_project/models/staging/stg_orders.sql",
+        "dbt_project/models/staging/stg_promo_events.sql",
+        "dbt_project/models/marts/fct_customer_orders.sql",
+        "dbt_project/models/marts/schema.yml",
+        "dbt_project/models/semantic/semantic_models.yml",
+        "dbt_project/models/semantic/metrics.yml",
+        "dbt_project/models/semantic/metricflow_time_spine.sql",
+        ".github/workflows/dbt_ci.yml",
+        "logs/bq_dryrun.txt",
+        "logs/dbt_run_results.json",
+        "logs/ci_run.log",
+        "reports/sales_diagnostic.ipynb",
+        "reports/executive_memo.md",
+    ]
+    for rel in required:
+        assert (root / rel).exists(), f"Missing required submission artifact: {rel}"
+
+    for sql_file in ["sql/01_metrics_check.sql", "sql/04_forecast.sql"]:
+        content = (root / sql_file).read_text(encoding="utf-8")
+        assert "SELECT *" not in content.upper(), f"Disallowed SELECT * in {sql_file}"

@@ -38,3 +38,17 @@ models:
         description: "Line item total amount in USD"
         tests:
           - not_null
+
+  - name: stg_promo_events
+    description: "Staged promotional campaign metadata sourced from GCS promo_events.json"
+    columns:
+      - name: promo_id
+        description: "Unique campaign identifier"
+        tests:
+          - unique
+          - not_null
+      - name: promo_code
+        description: "Promotional voucher code"
+        tests:
+          - unique
+          - not_null

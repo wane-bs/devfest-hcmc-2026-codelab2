@@ -35,3 +35,15 @@ models:
         description: "Total quantity of items in the order"
         tests:
           - not_null
+      - name: has_promo
+        description: "True if order applied a promotional voucher code"
+        tests:
+          - not_null
+      - name: promo_id
+        description: "Matched promotional campaign identifier from promo_events"
+      - name: campaign_name
+        description: "Matched promotional campaign name"
+      - name: discount_value
+        description: "Promotional discount percentage value (0 if no promo)"
+        tests:
+          - not_null

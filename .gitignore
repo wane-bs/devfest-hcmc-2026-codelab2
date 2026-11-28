@@ -17,3 +17,11 @@ __pycache__/
 # System
 .DS_Store
 Thumbs.db
+
+
+# dbt build artifacts (keep logs/bq_dryrun.txt, logs/dbt_run_results.json, logs/ci_run.log)
+target/
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+logs/dbt.log

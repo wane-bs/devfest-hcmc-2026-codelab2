@@ -1,0 +1,64 @@
+name: dbt CI & Semantic Layer Validation
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  dbt-and-python-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install Dependencies
+        run: uv sync --frozen
+
+      - name: Zero-Secret & Credential Gate
+        run: |
+          test ! -f .env || (echo "Error: .env committed!" && exit 1)
+          test ! -f credentials.json || (echo "Error: credentials.json committed!" && exit 1)
+
+      - name: Run Python Unit Tests
+        run: uv run pytest tests/ -v
+
+      - name: Validate dbt Project & Semantic Layer Syntax
+        run: |
+          test -f dbt_project/dbt_project.yml
+          test -f dbt_project/models/staging/stg_orders.sql
+          test -f dbt_project/models/staging/stg_promo_events.sql
+          test -f dbt_project/models/marts/fct_customer_orders.sql
+          test -f dbt_project/models/marts/schema.yml
+          test -f dbt_project/models/semantic/semantic_models.yml
+          test -f dbt_project/models/semantic/metrics.yml
+          test -f dbt_project/models/semantic/metricflow_time_spine.sql
+          mkdir -p /tmp/dbt_ci_profiles
+          cat << 'EOF' > /tmp/dbt_ci_profiles/profiles.yml
+          cymbal_pets:
+            target: dev
+            outputs:
+              dev:
+                type: bigquery
+                method: oauth
+                project: devfest-hcmc-2026-gdgoc
+                dataset: cymbal_pets_marts
+                threads: 4
+                location: US
+          EOF
+          uv run dbt parse --project-dir dbt_project --profiles-dir /tmp/dbt_ci_profiles
+
+      - name: Run dbt build (when GCP OAuth/ADC is configured)
+        if: ${{ vars.GCP_PROJECT_ID != '' }}
+        run: |
+          uv run dbt build --project-dir dbt_project --select +fct_customer_orders

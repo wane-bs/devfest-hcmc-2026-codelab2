@@ -5,6 +5,8 @@ description = "DevFest HCMC 2026 - Codelab 2: Investigate Data Anomalies with Da
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "dbt-bigquery>=1.9.0",
+    "dbt-core>=1.9.0",
     "google-cloud-bigquery>=3.25.0",
     "google-cloud-storage>=2.18.0",
     "numpy>=2.0.0",

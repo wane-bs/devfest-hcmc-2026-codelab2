@@ -56,3 +56,8 @@ semantic_models:
         description: "Total monetary amount for B2B wholesale orders"
         expr: case when is_b2b_order then order_amount else 0 end
         agg: sum
+
+      - name: promo_order_count
+        description: "Total count of orders that used a promotional code"
+        expr: case when has_promo then 1 else 0 end
+        agg: sum
