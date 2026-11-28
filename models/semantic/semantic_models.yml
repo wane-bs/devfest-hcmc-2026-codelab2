@@ -1,0 +1,58 @@
+version: 2
+
+semantic_models:
+  - name: customer_orders
+    description: "Semantic representation of customer orders mart for metric calculation"
+    model: ref('fct_customer_orders')
+
+    defaults:
+      agg_time_dimension: order_date
+
+    entities:
+      - name: order_id
+        type: primary
+      - name: customer_id
+        type: foreign
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: order_type
+        type: categorical
+      - name: customer_channel
+        type: categorical
+      - name: is_b2b_order
+        type: categorical
+
+    measures:
+      - name: order_count
+        description: "Total number of orders placed"
+        expr: 1
+        agg: sum
+
+      - name: total_order_amount
+        description: "Total sum of order amounts across all transactions"
+        expr: order_amount
+        agg: sum
+
+      - name: retail_order_count
+        description: "Total count of B2C retail orders"
+        expr: case when not is_b2b_order then 1 else 0 end
+        agg: sum
+
+      - name: retail_order_amount
+        description: "Total monetary amount for B2C retail orders"
+        expr: case when not is_b2b_order then order_amount else 0 end
+        agg: sum
+
+      - name: b2b_order_count
+        description: "Total count of B2B wholesale orders"
+        expr: case when is_b2b_order then 1 else 0 end
+        agg: sum
+
+      - name: b2b_order_amount
+        description: "Total monetary amount for B2B wholesale orders"
+        expr: case when is_b2b_order then order_amount else 0 end
+        agg: sum

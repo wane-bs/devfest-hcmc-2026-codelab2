@@ -1,0 +1,68 @@
+version: 2
+
+metrics:
+  - name: order_count
+    description: "Overall count of all customer orders"
+    type: simple
+    label: "Total Orders"
+    type_params:
+      measure: order_count
+
+  - name: total_order_amount
+    description: "Gross revenue across all order types"
+    type: simple
+    label: "Gross Revenue"
+    type_params:
+      measure: total_order_amount
+
+  - name: retail_order_count
+    description: "Total count of B2C retail orders"
+    type: simple
+    label: "Retail Orders Count"
+    type_params:
+      measure: retail_order_count
+
+  - name: retail_order_amount
+    description: "Total monetary amount for B2C retail orders"
+    type: simple
+    label: "Retail Orders Amount"
+    type_params:
+      measure: retail_order_amount
+
+  - name: b2b_order_count
+    description: "Total count of B2B wholesale orders"
+    type: simple
+    label: "B2B Orders Count"
+    type_params:
+      measure: b2b_order_count
+
+  - name: b2b_order_amount
+    description: "Total monetary amount for B2B wholesale orders"
+    type: simple
+    label: "B2B Orders Amount"
+    type_params:
+      measure: b2b_order_amount
+
+  - name: overall_aov
+    description: "Unfiltered Average Order Value across all channels (distorted by B2B)"
+    type: ratio
+    label: "Overall AOV"
+    type_params:
+      numerator: total_order_amount
+      denominator: order_count
+
+  - name: retail_aov
+    description: "Standardized Retail Average Order Value isolating pure B2C customer transactions without B2B wholesale distortion"
+    type: ratio
+    label: "Standardized Retail AOV"
+    type_params:
+      numerator: retail_order_amount
+      denominator: retail_order_count
+
+  - name: b2b_aov
+    description: "Wholesale Average Order Value for B2B accounts"
+    type: ratio
+    label: "B2B Wholesale AOV"
+    type_params:
+      numerator: b2b_order_amount
+      denominator: b2b_order_count

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staged orders table with standardized is_b2b_order classification flag"
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order"
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: "Date the order was placed"
+        tests:
+          - not_null
+      - name: order_type
+        description: "Original order channel category"
+        tests:
+          - not_null
+      - name: is_b2b_order
+        description: "Boolean flag: true if order originates from B2B/Wholesale channels"
+        tests:
+          - not_null
+
+  - name: stg_order_items
+    description: "Staged order items table with line item prices"
+    columns:
+      - name: order_item_id
+        description: "Unique identifier for each order line item"
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Reference to parent order"
+        tests:
+          - not_null
+      - name: line_item_price
+        description: "Line item total amount in USD"
+        tests:
+          - not_null

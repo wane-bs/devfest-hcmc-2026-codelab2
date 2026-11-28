@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: "Standard daily time spine table"
+    columns:
+      - name: date_day
+        description: "The daily timestamp/date"
+        tests:
+          - unique
+          - not_null

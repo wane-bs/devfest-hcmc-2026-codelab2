@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fct_customer_orders
+    description: "Fact table recording customer order transactions, amounts, and standardized B2C vs B2B segmentations"
+    columns:
+      - name: order_id
+        description: "Primary key for customer orders"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Customer identifier"
+      - name: order_date
+        description: "Order transaction date"
+        tests:
+          - not_null
+      - name: order_type
+        description: "Original order channel type"
+        tests:
+          - not_null
+      - name: is_b2b_order
+        description: "True if order is B2B wholesale"
+        tests:
+          - not_null
+      - name: customer_channel
+        description: "Standardized customer channel: B2B Wholesale or B2C Retail"
+        tests:
+          - not_null
+      - name: order_amount
+        description: "Aggregated monetary total for the order in USD"
+        tests:
+          - not_null
+      - name: total_items_count
+        description: "Total quantity of items in the order"
+        tests:
+          - not_null
